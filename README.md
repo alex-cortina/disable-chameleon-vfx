@@ -29,10 +29,7 @@ When Chameleon starts, the engine puts a dither (dot) effect on the player's mes
 The mod hooks `OnStatusEffectStart`. If the effect is the player's Chameleon, it calls the engine's own
 `SetDitherOnCharacterVisibleComponents(player, false, 0)` once, which turns the dots off.
 
-It also turns off `bCanSwitchMaterial` in the Chameleon settings, so the game (or another
-mod) never swaps in the see-through materials.
-
-Works together with "Invisibility and Chameleon Visuals Fix" (StatusEffectFix).
+It also turns off `bCanSwitchMaterial` in the Chameleon settings, so the game never swaps in the see-through materials.
 
 ## Credits
 
