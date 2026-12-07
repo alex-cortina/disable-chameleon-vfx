@@ -36,8 +36,8 @@ Works together with "Invisibility and Chameleon Visuals Fix" (StatusEffectFix).
 
 ## Credits
 
-Made by Alex ([github.com/alex-cortina](https://github.com/alex-cortina)).
-Claude (AI) assisted with reverse engineering and code;
+Made by Alex ([github.com/alex-cortina](https://github.com/alex-cortina)).\
+Claude (AI) assisted with reverse engineering and code.\
 I designed, tested, and reviewed every line.
 
 If this mod helped you, you can [buy me a coffee](https://buymeacoffee.com/alexcortina).
