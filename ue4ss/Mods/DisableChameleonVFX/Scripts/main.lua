@@ -1,5 +1,5 @@
 --[[
-    Disable Chameleon Visual Effect (Updated for 2026)  -  Version 1.0  - Oblivion Remastered  -  UE4SS Lua mod
+    Disable Chameleon VFX (Updated for 2026)  -  Version 1.0  - Oblivion Remastered  -  UE4SS Lua mod
 
     When the player has the Chameleon effect from Ring of Khajiit, spells, potions,
     the game applies an invisibility visual effect to the player.
@@ -64,4 +64,4 @@ LoopAsync(1000, function()
     return hooked and materialsOff
 end)
 
-print("[Disable Chameleon Visual Effect] Loaded. Version 1.0\n")
+print("[Disable Chameleon VFX] Loaded. Version 1.0\n")

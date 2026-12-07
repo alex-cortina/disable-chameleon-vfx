@@ -1,4 +1,4 @@
-# Disable Chameleon Visual Effect
+# Disable Chameleon VFX
 
 **Oblivion Remastered · UE4SS Lua mod · Version 1.0**
 
@@ -21,7 +21,7 @@ Chameleon stat bonuses are still applied.
 
 ## Uninstall
 
-Delete the `DisableChameleonVisualEffect` folder from `ue4ss\Mods\`.
+Delete the `DisableChameleonVFX` folder from `ue4ss\Mods\`.
 
 ## How it works
 
