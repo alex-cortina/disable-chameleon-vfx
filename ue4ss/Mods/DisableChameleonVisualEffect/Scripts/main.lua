@@ -6,28 +6,22 @@
     This mod removes the Chameleon visual effect from the player character.
     Chameleon stat bonuses are still applied.
 
-
     HOW IT WORKS:
 
-    The Chameleon look has 2 parts:
+    When the game loads, the mod turns off `bCanSwitchMaterial` on the Chameleon effect (`BP_effectChameleon`).
+    This stops the game from swapping in the see-through materials.
 
-    1. The dots. When Chameleon is applied, the engine places dots on the player's meshes.
-       We hook into OnStatusEffectStart(), which runs when any effect starts.
-       If Chameleon is being applied to the player, we call SetDitherOnCharacterVisibleComponents()
-       with bDoDither = false and DitherScale = 0. This removes the dots.
-
-    2. The see-through materials. The Chameleon settings object has a setting, bCanSwitchMaterial,
-       that says "swap in the see-through materials". We turn it off once, when the game loads.
-       This also stops other mods (like StatusEffectFix) from putting those materials back.
-
+    When Chameleon starts on the player, the engine puts a dithering effect on the player's meshes.
+    The mod hooks `OnStatusEffectStart` and calls the engine's own
+    `SetDitherOnCharacterVisibleComponents(player, false, 0)` once, which turns the dithering off.
 ]]
 
 local EFFECT_STARTS      = "/Game/Dev/PairingActors/BPC_StatusEffect.BPC_StatusEffect_C:OnStatusEffectStart"
-local CHAMELEON_SETTINGS = "/Game/Forms/miscellaneous/effectshader/particularcases/BP_effectChameleon.Default__BP_effectChameleon_C"
+local CHAMELEON_EFFECT   = "/Game/Forms/miscellaneous/effectshader/particularcases/BP_effectChameleon.Default__BP_effectChameleon_C"
 
 -- This function checks if the effect belongs to the player character, and if it is Chameleon.
 -- If so, it removes the dithering from the player's visible components.
-local function RemoveDots(effect)
+local function RemoveDithering(effect)
     if effect.IsPlayerCharacter and effect.Form:GetFName():ToString():find("Chameleon") then
         local player = effect.PawnOwner
         player.CharacterFadeInOutComponent:SetDitherOnCharacterVisibleComponents(player, false, 0.0)
@@ -35,21 +29,21 @@ local function RemoveDots(effect)
 end
 
 -- This function runs each time a status effect starts on any character.
--- It waits for the game's next update, so the engine has finished adding the dots,
--- then runs RemoveDots. pcall skips any error.
+-- It waits for the game's next update, so the engine has finished adding the dithering,
+-- then runs RemoveDithering. pcall skips any error.
 local function OnEffectStart(self)
     local effect = self:get()
     ExecuteInGameThread(function() 
-        pcall(RemoveDots, effect) 
+        pcall(RemoveDithering, effect) 
     end)
 end
 
--- This function turns off the see-through materials in the Chameleon settings object.
--- It errors if the game has not loaded the settings yet; pcall below catches that.
+-- This function turns off the see-through materials on the Chameleon effect.
+-- It errors if the game has not loaded the Chameleon effect yet; pcall below catches that.
 local function TurnOffMaterials()
-    local settings = StaticFindObject(CHAMELEON_SETTINGS)
-    assert(settings:IsValid())   -- not loaded yet: stop here with an error, so we try again
-    settings.bCanSwitchMaterial = false
+    local chameleon = StaticFindObject(CHAMELEON_EFFECT)
+    assert(chameleon:IsValid())   -- not loaded yet: stop here with an error, so we try again
+    chameleon.bCanSwitchMaterial = false
 end
 
 -- This loop attaches our hook and turns off the materials.
