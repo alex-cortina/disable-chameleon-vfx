@@ -25,11 +25,12 @@ Delete the `DisableChameleonVisualEffect` folder from `ue4ss\Mods\`.
 
 ## How it works
 
-When Chameleon starts, the engine puts a dither (dot) effect on the player's meshes.
-The mod hooks `OnStatusEffectStart`. If the effect is the player's Chameleon, it calls the engine's own
-`SetDitherOnCharacterVisibleComponents(player, false, 0)` once, which turns the dots off.
+When the game loads, the mod turns off `bCanSwitchMaterial` on the Chameleon effect (`BP_effectChameleon`).
+This stops the game from swapping in the see-through materials.
 
-It also turns off `bCanSwitchMaterial` in the Chameleon settings, so the game never swaps in the see-through materials.
+When Chameleon starts on the player, the engine puts a dithering effect on the player's meshes.
+The mod hooks `OnStatusEffectStart` and calls the engine's own
+`SetDitherOnCharacterVisibleComponents(player, false, 0)` once, which turns the dithering off.
 
 ## Credits
 
