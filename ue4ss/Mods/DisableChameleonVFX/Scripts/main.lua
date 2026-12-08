@@ -1,9 +1,10 @@
 --[[
     Disable Chameleon VFX (Updated for 2026)  -  Version 1.1  - Oblivion Remastered  -  UE4SS Lua mod
 
-    When the player or a companion has the Chameleon effect from Ring of Khajiit, spells, potions,
+    When any character (the player, a companion, or an NPC) has the Chameleon effect from Ring of Khajiit, spells, potions,
     the game applies an invisibility visual effect to that character.
-    This mod removes the Chameleon visual effect from the player and companions.
+    This mod removes the Chameleon visual effect from all characters.
+    Enemies who use Chameleon are visible too.
     Chameleon stat bonuses are still applied.
 
     HOW IT WORKS:
