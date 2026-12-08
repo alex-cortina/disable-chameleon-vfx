@@ -2,12 +2,11 @@
 
 <img src="banner.png" alt="Disable Chameleon VFX banner" width="50%">
 
-**Oblivion Remastered · UE4SS Lua mod · Version 1.1**
+**Oblivion Remastered · UE4SS Lua mod · Version 1.0**
 
-When any character (the player, a companion, or an NPC) has the Chameleon effect (from the Ring of Khajiit, or armor enchanted with a Chameleon Sigil Stone),
-the game applies an invisibility visual effect to that character.
-This mod removes the Chameleon visual effect from all characters.
-Enemies who use Chameleon are visible too.
+When the player has the Chameleon effect (from the Ring of Khajiit, or armor enchanted with a Chameleon Sigil Stone),
+the game applies an invisibility visual effect to the player.
+This mod removes the Chameleon visual effect from the player character.
 Chameleon stat bonuses are still applied.
 May not work with spells or potions that apply Chameleon.
 
@@ -32,9 +31,9 @@ Delete the `DisableChameleonVFX` folder from `ue4ss\Mods\`.
 When the game loads, the mod turns off `bCanSwitchMaterial` on the Chameleon effect (`BP_effectChameleon`).
 This stops the game from swapping in the see-through materials.
 
-When Chameleon starts on a character, the engine puts a dithering effect on that character's meshes.
+When Chameleon starts on the player, the engine puts a dithering effect on the player's meshes.
 The mod hooks `OnStatusEffectStart` and calls the engine's own
-`SetDitherOnCharacterVisibleComponents(character, false, 0)` once, which turns the dithering off.
+`SetDitherOnCharacterVisibleComponents(player, false, 0)` once, which turns the dithering off.
 
 ## Credits
 
