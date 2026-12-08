@@ -38,7 +38,7 @@ The mod hooks `OnStatusEffectStart` and calls the engine's own
 ## Credits
 
 Made by Alex ([github.com/alex-cortina](https://github.com/alex-cortina)).\
-Claude AI (claude) assisted with reverse engineering and code.\
+AI (Claude) assisted with reverse engineering and code.\
 I designed, tested, and reviewed every line.
 
 If this mod helped you, you can [buy me a coffee](https://buymeacoffee.com/alexcortina).
