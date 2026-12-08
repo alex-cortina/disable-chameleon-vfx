@@ -2,7 +2,7 @@
 
 <img src="banner.png" alt="Disable Chameleon VFX banner" width="50%">
 
-**Oblivion Remastered · UE4SS Lua mod · Version 1.0**
+**Oblivion Remastered · UE4SS Lua mod · Version 1.0a**
 
 When the player has the Chameleon effect (from the Ring of Khajiit, or armor enchanted with a Chameleon Sigil Stone),
 the game applies an invisibility visual effect to the player.
