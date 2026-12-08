@@ -1,6 +1,6 @@
 # Disable Chameleon VFX
 
-![Disable Chameleon VFX banner](banner.png)
+<img src="banner.png" alt="Disable Chameleon VFX banner" width="50%">
 
 **Oblivion Remastered · UE4SS Lua mod · Version 1.0**
 
