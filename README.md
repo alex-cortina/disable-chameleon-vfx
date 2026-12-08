@@ -4,11 +4,12 @@
 
 **Oblivion Remastered · UE4SS Lua mod · Version 1.1**
 
-When any character (the player, a companion, or an NPC) has the Chameleon effect (from the Ring of Khajiit, spells, or potions),
+When any character (the player, a companion, or an NPC) has the Chameleon effect (from the Ring of Khajiit, or armor enchanted with a Chameleon Sigil Stone),
 the game applies an invisibility visual effect to that character.
 This mod removes the Chameleon visual effect from all characters.
 Enemies who use Chameleon are visible too.
 Chameleon stat bonuses are still applied.
+May not work with spells or potions that apply Chameleon.
 
 ## Requirements
 
