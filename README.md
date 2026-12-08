@@ -1,5 +1,7 @@
 # Disable Chameleon VFX
 
+![Disable Chameleon VFX banner](banner.png)
+
 **Oblivion Remastered · UE4SS Lua mod · Version 1.0**
 
 When the player has the Chameleon effect (from the Ring of Khajiit, spells, or potions),
