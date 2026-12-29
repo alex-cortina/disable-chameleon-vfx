@@ -1,5 +1,5 @@
 --[[
-    Disable Chameleon VFX (Updated for 2026)  -  Version 1.0a  - Oblivion Remastered  -  UE4SS Lua mod
+    Disable Chameleon VFX (Updated for 2026)  -  Version 1.1  - Oblivion Remastered  -  UE4SS Lua mod
 
     When the player has the Chameleon effect from the Ring of Khajiit, or armor enchanted with a Chameleon Sigil Stone,
     the game applies an invisibility visual effect to the player.
@@ -13,43 +13,51 @@
     This stops the game from swapping in the see-through materials.
 
     When Chameleon starts on the player, the engine puts a dithering effect on the player's meshes.
-    The mod hooks `OnStatusEffectStart` and calls the engine's own
-    `SetDitherOnCharacterVisibleComponents(player, false, 0)` once, which turns the dithering off.
+    The mod hooks `OnStatusEffectStart` to find the player, then calls the engine's own
+    `SetDitherOnCharacterVisibleComponents(player, false, 0)` every 100 ms.
+    Calling it only once left the character invisible after camera switches.
+
+    NOTE: Remove other Chameleon VFX mods first, including leftover .pak/.ucas/.utoc files in
+    Content/Paks/~mods. A leftover one stopped this mod from detecting Chameleon.
 ]]
 
-local EFFECT_STARTS      = "/Game/Dev/PairingActors/BPC_StatusEffect.BPC_StatusEffect_C:OnStatusEffectStart"
-local CHAMELEON_EFFECT   = "/Game/Forms/miscellaneous/effectshader/particularcases/BP_effectChameleon.Default__BP_effectChameleon_C"
+local EFFECT_STARTS    = "/Game/Dev/PairingActors/BPC_StatusEffect.BPC_StatusEffect_C:OnStatusEffectStart"
+local CHAMELEON_EFFECT = "/Game/Forms/miscellaneous/effectshader/particularcases/BP_effectChameleon.Default__BP_effectChameleon_C"
+local REFRESH_MS       = 100   -- how often the dithering is cleared
 
--- This function checks if the effect belongs to the player character, and if it is Chameleon.
--- If so, it removes the dithering from the player's visible components.
-local function RemoveDithering(effect)
-    if effect.IsPlayerCharacter and effect.Form:GetFName():ToString():find("Chameleon") then
-        local player = effect.PawnOwner
-        player.CharacterFadeInOutComponent:SetDitherOnCharacterVisibleComponents(player, false, 0.0)
+-- Set when Chameleon starts on the player
+local chameleonPlayer = nil
+
+local function ClearDithering()
+    if chameleonPlayer and chameleonPlayer:IsValid() then
+        chameleonPlayer.CharacterFadeInOutComponent:SetDitherOnCharacterVisibleComponents(chameleonPlayer, false, 0.0)
     end
 end
 
--- This function runs each time a status effect starts on any character.
--- It waits for the game's next update, so the engine has finished adding the dithering,
--- then runs RemoveDithering. pcall skips any error.
+-- If the effect belongs to the player and is Chameleon, remember the player and clear the dithering.
+local function RememberPlayer(effect)
+    if effect.IsPlayerCharacter and effect.Form:GetFName():ToString():find("Chameleon") then
+        chameleonPlayer = effect.PawnOwner
+        ClearDithering()
+    end
+end
+
+-- Runs each time a status effect starts on any character.
 local function OnEffectStart(self)
     local effect = self:get()
-    ExecuteInGameThread(function() 
-        pcall(RemoveDithering, effect) 
+    ExecuteInGameThread(function()
+        pcall(RememberPlayer, effect)
     end)
 end
 
--- This function turns off the see-through materials on the Chameleon effect.
--- It errors if the game has not loaded the Chameleon effect yet; pcall below catches that.
+-- Errors if the game has not loaded the Chameleon effect yet, so the loop below tries again.
 local function TurnOffMaterials()
     local chameleon = StaticFindObject(CHAMELEON_EFFECT)
-    assert(chameleon:IsValid())   -- not loaded yet: stop here with an error, so we try again
+    assert(chameleon:IsValid())
     chameleon.bCanSwitchMaterial = false
 end
 
--- This loop attaches our hook and turns off the materials.
--- The game loads both a little after start, so we try once a second.
--- When both work, the loop stops.
+-- Attach the hook and turn off the materials, trying once a second until both work.
 local hooked = false
 local materialsOff = false
 
@@ -65,4 +73,14 @@ LoopAsync(1000, function()
     return hooked and materialsOff
 end)
 
-print("[Disable Chameleon VFX] Loaded. Version 1.0a\n")
+-- Keep the dithering off for the rest of the session once Chameleon has started.
+LoopAsync(REFRESH_MS, function()
+    if chameleonPlayer then
+        ExecuteInGameThread(function()
+            pcall(ClearDithering)
+        end)
+    end
+    return false
+end)
+
+print("[Disable Chameleon VFX] Loaded. Version 1.1\n")
